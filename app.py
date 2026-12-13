@@ -8,5 +8,10 @@ def anasayfa():
 @app.route('/hakkimizda')
 def hakkimizda():
 	return "Hakkımızda Sayfası Hakkımızda  olanlar hakkında bilgi verir <a href=' / '>Anasayfa</a>   "
+	
+@app.route('/iletisim')
+def iletisim():
+	return "bu bir iletişim sayfasıdır. <a href=' /'>Anasayfa</a>"
 if __name__ == '__main__':
 	app.run(debug=True)
+
