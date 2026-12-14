@@ -7,15 +7,61 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "gelistirme-gizli-anahtari")
 
 KONU_SECENEKLERI = [
-	("genel", "Genel Bilgi"),
-	("destek", "Teknik Destek"),
-	("oneri", "Öneri / Geri Bildirim"),
-	("isbirligi", "İş Birliği"),
+	("siparis", "Kasa / Ev Siparişi"),
+	("urun", "Ürün & Mevsim Bilgisi"),
+	("oneri", "Öneri / Teşekkür"),
+	("sikayet", "Şikâyet (Çürük Çıktıysa Yazın!)"),
+	("web", "Web Sitesi / HTML Hakkında"),
 	("diger", "Diğer"),
 ]
 KONU_HARITASI = dict(KONU_SECENEKLERI)
 EPOSTA_DESENI = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 TELEFON_DESENI = re.compile(r"^[0-9+\-\s()]{7,20}$")
+
+
+TEZGAH_URUNLERI = [
+	{
+		"ad": "Amasya Elması (Kg)",
+		"yore": "Amasya",
+		"not": "Kütür kütür, kasa dibi yok, seçmece serbest.",
+		"durum": "Taze!",
+		"etiket_sinifi": "tag-taze",
+		"fiyat": "350.000 TL",
+	},
+	{
+		"ad": "Finike Portakalı (Kg)",
+		"yore": "Antalya / Finike",
+		"not": "İnce kabuklu, sıkmalık ve yemelik bol sulu.",
+		"durum": "Yeni Geldi!",
+		"etiket_sinifi": "tag-yeni",
+		"fiyat": "275.000 TL",
+	},
+	{
+		"ad": "Bodrum Mandalinası (Kg)",
+		"yore": "Muğla / Bodrum",
+		"not": "Kabuğu soyulunca bütün mahalleyi kokutur.",
+		"durum": "Mevsimi",
+		"etiket_sinifi": "tag-mevsim",
+		"fiyat": "300.000 TL",
+	},
+	{
+		"ad": "Yerli Kestane (Kg)",
+		"yore": "Bursa / Aydın",
+		"not": "Soba üstünde çizip pişirmelik, iri boy.",
+		"durum": "Taze!",
+		"etiket_sinifi": "tag-taze",
+		"fiyat": "950.000 TL",
+	},
+	{
+		"ad": "Köy Ispanağı (Demet)",
+		"yore": "Bursa Ovası",
+		"not": "Sabah 05:00 halden indi, toprak kokusu üstünde.",
+		"durum": "Yeni Geldi!",
+		"etiket_sinifi": "tag-yeni",
+		"fiyat": "200.000 TL",
+	},
+]
+site_ziyaretci_sayisi = 1998
 
 
 def csrf_token_al():
@@ -26,12 +72,24 @@ def csrf_token_al():
 
 @app.route('/')
 def anasayfa():
-	return "Merhaba İlk Flask Denemesi <a href='/hakkimizda'>Hakkımda Sayfası</a> ---- <a href='/iletisim'>İletişim Sayfası</a>"
+	global site_ziyaretci_sayisi
+	site_ziyaretci_sayisi += 1
+	return render_template(
+		'anasayfa.html',
+		gunun_firsatlari=TEZGAH_URUNLERI,
+		ziyaretci_sayisi=site_ziyaretci_sayisi,
+	)
 
 
 @app.route('/hakkimizda')
 def hakkimizda():
-	return "Hakkımızda Sayfası Hakkımızda olanlar hakkında bilgi verir <a href='/'>Anasayfa</a>"
+	global site_ziyaretci_sayisi
+	site_ziyaretci_sayisi += 1
+	return render_template(
+		'hakkimizda.html',
+		tezgah_urunleri=TEZGAH_URUNLERI,
+		ziyaretci_sayisi=site_ziyaretci_sayisi,
+	)
 
 
 @app.route('/iletisim', methods=['GET', 'POST'])

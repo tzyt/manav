@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>:: Bereket Manavı - Anasayfa (Est. 1999) ::</title>
+    <style>
+        body {
+            margin: 16px;
+            background-color: #008080;
+            background-image: radial-gradient(#006666 1px, transparent 1px);
+            background-size: 8px 8px;
+            color: #000000;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 15px;
+        }
+
+        a:link {
+            color: #0000ee;
+            text-decoration: underline;
+        }
+
+        a:visited {
+            color: #551a8b;
+        }
+
+        a:hover, a:active {
+            color: #ff0000;
+        }
+
+        .window {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            padding: 3px;
+        }
+
+        .titlebar {
+            background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+            color: #ffffff;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .titlebar-buttons {
+            display: flex;
+            gap: 2px;
+        }
+
+        .win-btn {
+            display: inline-block;
+            width: 16px;
+            height: 15px;
+            line-height: 13px;
+            text-align: center;
+            background-color: #c0c0c0;
+            color: #000000;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #404040;
+            border-bottom: 1px solid #404040;
+            user-select: none;
+        }
+
+        .content {
+            padding: 14px 16px 12px;
+            background-color: #dcdcdc;
+            border-top: 1px solid #808080;
+            border-left: 1px solid #808080;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            margin-top: 3px;
+        }
+
+        .banner {
+            background-color: #000080;
+            color: #ffff00;
+            border: 2px ridge #ffffff;
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .banner h1 {
+            margin: 0;
+            font-size: 25px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #000000;
+        }
+
+        .banner .tagline {
+            margin: 4px 0 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            color: #00ffff;
+        }
+
+        .marquee-box {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            padding: 4px 6px;
+            border: 2px inset #808080;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-bottom: 10px;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: kayanYazi 20s linear infinite;
+        }
+
+        @keyframes kayanYazi {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .nav {
+            text-align: center;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 13px;
+            background-color: #c0c0c0;
+            border: 2px groove #ffffff;
+            padding: 6px;
+            margin-bottom: 12px;
+        }
+
+        .nav strong {
+            color: #800000;
+        }
+
+        hr.retro {
+            border: 0;
+            border-top: 1px solid #808080;
+            border-bottom: 1px solid #ffffff;
+            margin: 14px 0;
+        }
+
+        table.portal-layout {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 6px;
+            margin: -6px -6px 8px;
+        }
+
+        table.portal-layout > tbody > tr > td {
+            vertical-align: top;
+        }
+
+        td.sidebar {
+            width: 190px;
+        }
+
+        .panel {
+            background-color: #efefef;
+            border: 2px outset #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .panel-header {
+            background-color: #000080;
+            color: #ffffff;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 7px;
+        }
+
+        .panel-body {
+            padding: 8px 9px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .panel-body p {
+            margin: 0 0 8px;
+        }
+
+        .panel-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .side-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .side-menu li {
+            padding: 4px 0;
+            border-bottom: 1px dotted #808080;
+        }
+
+        .side-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .open-lamp {
+            display: inline-block;
+            background-color: #008000;
+            color: #ffff00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border: 1px solid #000000;
+            margin-bottom: 6px;
+        }
+
+        .construction {
+            background-color: #ffff00;
+            color: #000000;
+            border: 2px dashed #000000;
+            padding: 6px;
+            text-align: center;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .construction .blink {
+            color: #cc0000;
+            animation: yanSon 1.2s steps(1, end) infinite;
+        }
+
+        @keyframes yanSon {
+            0%, 60% { opacity: 1; }
+            61%, 100% { opacity: 0.25; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-text,
+            .construction .blink {
+                animation: none;
+                padding-left: 0;
+            }
+        }
+
+        table.price-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 2px;
+            background-color: #808080;
+            border: 2px inset #ffffff;
+        }
+
+        table.price-table th,
+        table.price-table td {
+            padding: 5px 6px;
+            font-size: 13px;
+        }
+
+        table.price-table th {
+            background-color: #c0c0c0;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 11px;
+            text-align: left;
+        }
+
+        table.price-table td {
+            background-color: #ffffff;
+        }
+
+        .price-val {
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            color: #800000;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .footnote {
+            margin-top: 6px;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 11px;
+            color: #444444;
+        }
+
+        .tip-box {
+            background-color: #ffffcc;
+            border: 2px ridge #808000;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .tip-box ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+        }
+
+        .tip-box li {
+            margin-bottom: 4px;
+        }
+
+        .news-list {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+            font-size: 13px;
+        }
+
+        .news-list li {
+            margin-bottom: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px dotted #808080;
+        }
+
+        .news-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .news-date {
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            color: #000080;
+        }
+
+        .cta-row {
+            text-align: center;
+            margin: 6px 0 4px;
+        }
+
+        .retro-btn {
+            display: inline-block;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            color: #000000 !important;
+            text-decoration: none !important;
+            background-color: #c0c0c0;
+            padding: 5px 12px;
+            margin: 3px;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+        }
+
+        .retro-btn:active {
+            border-top: 2px solid #404040;
+            border-left: 2px solid #404040;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        .lcd-digits {
+            display: inline-block;
+            background-color: #000000;
+            color: #00ff00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 2px 8px;
+            border: 2px inset #808080;
+        }
+
+        .footer {
+            text-align: center;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 11px;
+            color: #333333;
+        }
+
+        .badges {
+            margin: 8px 0 6px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border: 2px outset #ffffff;
+            text-transform: uppercase;
+        }
+
+        .badge-blue {
+            background-color: #000080;
+            color: #ffff00;
+        }
+
+        .badge-green {
+            background-color: #006600;
+            color: #ffffff;
+        }
+
+        .badge-gray {
+            background-color: #c0c0c0;
+            color: #000000;
+        }
+
+        .badge-red {
+            background-color: #800000;
+            color: #ffffff;
+        }
+
+        .statusbar {
+            margin-top: 3px;
+            background-color: #c0c0c0;
+            display: flex;
+            gap: 3px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        .status-cell {
+            border-top: 1px solid #808080;
+            border-left: 1px solid #808080;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            padding: 2px 6px;
+        }
+
+        .status-main {
+            flex: 1;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 8px;
+            }
+
+            table.portal-layout,
+            table.portal-layout > tbody,
+            table.portal-layout > tbody > tr,
+            table.portal-layout > tbody > tr > td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <div class="titlebar">
+            <span>&#127822; Bereket Manavı - Resmi Web Sayfası (1999)</span>
+            <div class="titlebar-buttons" aria-hidden="true">
+                <span class="win-btn">_</span>
+                <span class="win-btn">&#9633;</span>
+                <span class="win-btn">X</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="banner">
+                <h1>~ BEREKET MANAVI ~</h1>
+                <p class="tagline">*** Mahallenizin İnternet Çağındaki Manavı - Kuruluş 1999 ***</p>
+            </div>
+
+            <div class="marquee-box" aria-hidden="true">
+                <span class="marquee-text">+++ Bereket Manavı Web Sayfasına Hoş Geldiniz! +++ Taze Amasya Elması ve Finike Portakalı Tezgâhta! +++ Çevirmeli 56K Bağlantı İçin Optimize Edilmiştir +++</span>
+            </div>
+
+            <nav class="nav" aria-label="Sayfa gezintisi">
+                [ <strong>Anasayfa</strong> ] |
+                [ <a href="{{ url_for('hakkimizda') }}">Hakkımızda</a> ] |
+                [ <a href="{{ url_for('iletisim') }}">İletişim</a> ]
+            </nav>
+
+            <table class="portal-layout">
+                <tr>
+                    <td class="sidebar">
+                        <div class="panel">
+                            <div class="panel-header">&raquo; Menü</div>
+                            <div class="panel-body">
+                                <ul class="side-menu">
+                                    <li><b>&bull; Anasayfa</b></li>
+                                    <li>&bull; <a href="{{ url_for('hakkimizda') }}">Hakkımızda</a></li>
+                                    <li>&bull; <a href="{{ url_for('iletisim') }}">Sipariş &amp; İletişim</a></li>
+                                    <li>&bull; <a href="#firsatlar">Günün Fiyatları</a></li>
+                                    <li>&bull; <a href="#ipuclari">Seçme Tüyoları</a></li>
+                                    <li>&bull; <a href="#duyurular">Duyurular</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">&raquo; Dükkan Durumu</div>
+                            <div class="panel-body" style="font-size: 12px;">
+                                <div class="open-lamp">TEZGÂH AÇIK</div>
+                                <p><b>Saatler:</b><br>Her gün 07:30 - 21:00</p>
+                                <p><b>Telefon:</b><br>0 (212) 555 19 99</p>
+                                <p><b>Adres:</b><br>Çınar Mah. İstasyon Cad. No: 19/A</p>
+                            </div>
+                        </div>
+
+                        <div class="construction">
+                            <div class="blink">! YAPIM AŞAMASINDA !</div>
+                            Online Kese Kâğıdı Sepeti Çok Yakında!
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">&raquo; Ziyaretçi</div>
+                            <div class="panel-body" style="text-align: center; font-size: 12px;">
+                                <div class="lcd-digits">{{ "%06d"|format(ziyaretci_sayisi) }}</div>
+                                <div style="margin-top: 4px;">kişi sitemizi gezdi!</div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="panel">
+                            <div class="panel-header">&raquo; Dünya Çapında Ağ'a Hoş Geldiniz!</div>
+                            <div class="panel-body">
+                                <p>
+                                    Merhaba komşular! <b>Bereket Manavı</b>'nın bizzat <b>Hasan Usta</b> tarafından
+                                    Notepad ile hazırlanmış resmi web sayfasına hoş geldiniz.
+                                </p>
+                                <p>
+                                    Sabah 05:00'te halden indirdiğimiz günlük meyve-sebzeleri, tezgâh fiyatlarımızı
+                                    ve duyurularımızı artık evinizdeki bilgisayardan da takip edebilirsiniz.
+                                    Sipariş vermek veya özel ürün sormak için <a href="{{ url_for('iletisim') }}">İletişim Formu</a>'nu
+                                    kullanmanız yeterli!
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="panel" id="firsatlar">
+                            <div class="panel-header">&raquo; Günün Hal Bülteni &amp; Tezgâh Fiyatları</div>
+                            <div class="panel-body">
+                                <table class="price-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ürün</th>
+                                            <th>Not</th>
+                                            <th style="text-align: right;">Fiyat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for urun in gunun_firsatlari %}
+                                        <tr>
+                                            <td><b>{{ urun.ad }}</b></td>
+                                            <td>{{ urun.not }}</td>
+                                            <td class="price-val">{{ urun.fiyat }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                                <div class="footnote">
+                                    * 1999 yılı günlük hal fiyatlarıdır. Veresiye defteri yalnızca mahalle komşularına açıktır.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-box" id="ipuclari">
+                            <b>*** HASAN USTA'NIN SEÇME TÜYOLARI ***</b>
+                            <ul>
+                                <li><b>Portakal seçerken:</b> Büyük olana değil, elinizde ağır durana bakın — suyu içindedir.</li>
+                                <li><b>Ispanak alırken:</b> Yaprağı diri ve koyu yeşil olmalı, sapı bükülünce çıt etmelidir.</li>
+                                <li><b>Web sitesi yaparken:</b> <code>&lt;TABLE&gt;</code> etiketini kapatmayı unutmayın, yoksa Netscape 4.0 sayfayı dağıtır!</li>
+                            </ul>
+                        </div>
+
+                        <div class="panel" id="duyurular">
+                            <div class="panel-header">&raquo; Dükkan &amp; Site Duyuruları (1999)</div>
+                            <div class="panel-body">
+                                <ul class="news-list">
+                                    <li>
+                                        <span class="news-date">[14.12.1999]</span>
+                                        <a href="{{ url_for('iletisim') }}">İletişim Formumuz</a> açıldı! Kasa siparişlerinizi ve hal isteklerinizi internetten yazabilirsiniz.
+                                    </li>
+                                    <li>
+                                        <span class="news-date">[10.12.1999]</span>
+                                        Finike'den taze portakal ve Bursa'dan iri kestane kasaları indi.
+                                    </li>
+                                    <li>
+                                        <span class="news-date">[01.12.1999]</span>
+                                        Bereket Manavı web sayfası 56K modem üzerinden başarıyla yayına alındı!
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cta-row">
+                            <a href="{{ url_for('hakkimizda') }}" class="retro-btn">&raquo; Hikâyemizi Oku</a>
+                            <a href="{{ url_for('iletisim') }}" class="retro-btn">&raquo; Hasan Usta'ya Yaz</a>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <hr class="retro">
+
+            <footer class="footer">
+                <div class="badges">
+                    <span class="badge badge-green">1999'dan Beri</span>
+                    <span class="badge badge-blue">Notepad ile Yazıldı</span>
+                    <span class="badge badge-gray">56K Modem Dostu</span>
+                    <span class="badge badge-red">Y2K Uyumlu</span>
+                </div>
+                <div>&copy; 1999 Bereket Manavı - En İyi Netscape Navigator 4.0 &amp; 800x600 ile Görüntülenir.</div>
+            </footer>
+        </div>
+
+        <div class="statusbar" aria-hidden="true">
+            <div class="status-cell status-main">Hazır - http://localhost:5000/</div>
+            <div class="status-cell">56K Bağlı</div>
+        </div>
+    </div>
+</body>
+</html>

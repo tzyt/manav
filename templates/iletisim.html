@@ -3,133 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İletişim</title>
+    <title>:: İletişim - Bereket Manavı (1999) ::</title>
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
         body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-            background: #f3f6fb;
-            color: #1f2937;
-            line-height: 1.5;
-            min-height: 100vh;
-            padding: 24px 16px;
+            margin: 16px;
+            background-color: #008080;
+            background-image: radial-gradient(#006666 1px, transparent 1px);
+            background-size: 8px 8px;
+            color: #000000;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 15px;
         }
 
-        .container {
-            max-width: 600px;
+        a:link {
+            color: #0000ee;
+            text-decoration: underline;
+        }
+
+        a:visited {
+            color: #551a8b;
+        }
+
+        a:hover, a:active {
+            color: #ff0000;
+        }
+
+        .window {
+            max-width: 680px;
             margin: 0 auto;
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            padding: 3px;
+        }
+
+        .titlebar {
+            background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+            color: #ffffff;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .titlebar-buttons {
+            display: flex;
+            gap: 2px;
+        }
+
+        .win-btn {
+            display: inline-block;
+            width: 16px;
+            height: 15px;
+            line-height: 13px;
+            text-align: center;
+            background-color: #c0c0c0;
+            color: #000000;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #404040;
+            border-bottom: 1px solid #404040;
+            user-select: none;
+        }
+
+        .content {
+            padding: 14px 16px 12px;
+            background-color: #dcdcdc;
+            border-top: 1px solid #808080;
+            border-left: 1px solid #808080;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            margin-top: 3px;
+        }
+
+        .banner {
+            background-color: #000080;
+            color: #ffff00;
+            border: 2px ridge #ffffff;
+            padding: 8px 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .banner h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #000000;
+        }
+
+        .banner .tagline {
+            margin: 4px 0 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            color: #00ffff;
+        }
+
+        .marquee-box {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            padding: 4px 6px;
+            border: 2px inset #808080;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-bottom: 10px;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: kayanYazi 16s linear infinite;
+        }
+
+        @keyframes kayanYazi {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
         }
 
         .nav {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
+            text-align: center;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 13px;
+            background-color: #c0c0c0;
+            border: 2px groove #ffffff;
+            padding: 6px;
+            margin-bottom: 12px;
         }
 
-        .nav a {
-            text-decoration: none;
-            color: #374151;
-            background: #ffffff;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 0.92rem;
-            font-weight: 500;
-            border: 1px solid #e5e7eb;
-            transition: background 0.15s ease, border-color 0.15s ease;
+        .nav strong {
+            color: #800000;
         }
 
-        .nav a:hover {
-            background: #eff6ff;
-            border-color: #93c5fd;
-            color: #1d4ed8;
+        hr.retro {
+            border: 0;
+            border-top: 1px solid #808080;
+            border-bottom: 1px solid #ffffff;
+            margin: 12px 0;
         }
 
-        .nav a.active {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #ffffff;
+        .intro {
+            margin: 0 0 12px;
+            line-height: 1.45;
         }
 
-        .card {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
-            border: 1px solid #e5e7eb;
+        .box-success {
+            background-color: #ccffcc;
+            border: 2px ridge #008000;
+            padding: 10px 12px;
+            margin-bottom: 14px;
         }
 
-        h1 {
+        .box-success h2 {
             margin: 0 0 6px;
-            font-size: 1.6rem;
-            color: #111827;
+            font-size: 16px;
+            color: #006600;
         }
 
-        .subtitle {
-            margin: 0 0 24px;
-            color: #6b7280;
-            font-size: 0.95rem;
+        .box-success ul {
+            margin: 6px 0 0;
+            padding-left: 20px;
         }
 
-        .alert {
-            padding: 14px 16px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-size: 0.94rem;
+        .box-error {
+            background-color: #ffffcc;
+            border: 2px solid #cc0000;
+            color: #990000;
+            padding: 8px 10px;
+            margin-bottom: 14px;
+            font-weight: bold;
         }
 
-        .alert-success {
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
+        table.form-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 2px;
+            background-color: #808080;
+            border: 2px outset #ffffff;
         }
 
-        .alert-success h2 {
-            margin: 0 0 8px;
-            font-size: 1.05rem;
+        table.form-table th,
+        table.form-table td {
+            padding: 7px 8px;
+            vertical-align: top;
         }
 
-        .alert-success ul {
-            margin: 8px 0 0;
-            padding-left: 18px;
+        table.form-table th {
+            width: 34%;
+            text-align: right;
+            background-color: #c0c0c0;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            color: #000000;
         }
 
-        .alert-error {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
+        table.form-table td {
+            background-color: #efefef;
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
+        .req {
+            color: #cc0000;
         }
 
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
+        .opt {
             display: block;
-            font-weight: 600;
-            font-size: 0.92rem;
-            margin-bottom: 6px;
-            color: #374151;
-        }
-
-        .required {
-            color: #dc2626;
-        }
-
-        .optional {
-            color: #9ca3af;
-            font-weight: 400;
-            font-size: 0.84rem;
+            font-weight: normal;
+            font-size: 11px;
+            color: #444444;
         }
 
         input[type="text"],
@@ -138,247 +228,408 @@
         select,
         textarea {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 0.96rem;
-            font-family: inherit;
-            color: #111827;
-            background: #ffffff;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            color: #000000;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            padding: 4px 5px;
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            border-radius: 0;
         }
 
         input:focus,
         select:focus,
         textarea:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            outline: 1px dotted #000000;
+            background-color: #fffff0;
         }
 
         .input-error {
-            border-color: #dc2626 !important;
-            background: #fffafb;
-        }
-
-        .input-error:focus {
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+            background-color: #ffe6e6 !important;
+            border: 2px solid #cc0000 !important;
         }
 
         textarea {
+            min-height: 110px;
             resize: vertical;
-            min-height: 120px;
-        }
-
-        .field-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 5px;
-            gap: 8px;
         }
 
         .error-text {
-            color: #dc2626;
-            font-size: 0.85rem;
-            margin-top: 5px;
+            margin-top: 4px;
+            color: #cc0000;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
         }
 
-        .char-count {
-            color: #6b7280;
-            font-size: 0.82rem;
-            margin-left: auto;
-        }
-
-        .actions {
+        .counter-row {
+            margin-top: 4px;
             display: flex;
-            gap: 12px;
-            margin-top: 8px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lcd-counter {
+            margin-left: auto;
+            background-color: #000000;
+            color: #00ff00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
+            padding: 1px 6px;
+            border: 1px inset #808080;
+        }
+
+        .button-row {
+            text-align: center;
+            background-color: #c0c0c0 !important;
+            padding: 10px !important;
         }
 
         button {
-            padding: 11px 20px;
-            border-radius: 8px;
-            font-size: 0.96rem;
-            font-weight: 600;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #000000;
+            background-color: #c0c0c0;
+            padding: 5px 16px;
+            margin: 0 4px;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
             cursor: pointer;
-            border: none;
-            transition: background 0.15s ease, transform 0.05s ease;
+            border-radius: 0;
         }
 
         button:active {
-            transform: translateY(1px);
+            border-top: 2px solid #404040;
+            border-left: 2px solid #404040;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            padding: 6px 15px 4px 17px;
         }
 
-        .btn-primary {
-            background: #2563eb;
+        .footer {
+            text-align: center;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 11px;
+            color: #333333;
+        }
+
+        .badges {
+            margin: 8px 0 6px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border: 2px outset #ffffff;
+            text-transform: uppercase;
+        }
+
+        .badge-blue {
+            background-color: #000080;
+            color: #ffff00;
+        }
+
+        .badge-green {
+            background-color: #006600;
             color: #ffffff;
+        }
+
+        .badge-gray {
+            background-color: #c0c0c0;
+            color: #000000;
+        }
+
+        .badge-red {
+            background-color: #800000;
+            color: #ffffff;
+        }
+
+        h2.section-title {
+            margin: 0 0 8px;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 14px;
+            background-color: #000080;
+            color: #ffffff;
+            padding: 4px 8px;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #404040;
+            border-bottom: 1px solid #404040;
+        }
+
+        .shop-info {
+            background-color: #ffffcc;
+            border: 2px ridge #808000;
+            padding: 8px 10px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .shop-info b {
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .statusbar {
+            margin-top: 3px;
+            background-color: #c0c0c0;
+            display: flex;
+            gap: 3px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        .status-cell {
+            border-top: 1px solid #808080;
+            border-left: 1px solid #808080;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            padding: 2px 6px;
+        }
+
+        .status-main {
             flex: 1;
         }
 
-        .btn-primary:hover {
-            background: #1d4ed8;
-        }
-
-        .btn-secondary {
-            background: #f3f4f6;
-            color: #374151;
-            border: 1px solid #d1d5db;
-        }
-
-        .btn-secondary:hover {
-            background: #e5e7eb;
-        }
-
-        @media (max-width: 540px) {
-            .card {
-                padding: 20px;
+        @media (max-width: 560px) {
+            body {
+                margin: 8px;
             }
 
-            .form-row {
-                grid-template-columns: 1fr;
-                gap: 0;
+            table.form-table,
+            table.form-table tbody,
+            table.form-table tr,
+            table.form-table th,
+            table.form-table td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
             }
 
-            .actions {
-                flex-direction: column;
+            table.form-table th {
+                text-align: left;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav class="nav" aria-label="Sayfa gezintisi">
-            <a href="{{ url_for('anasayfa') }}">Anasayfa</a>
-            <a href="{{ url_for('hakkimizda') }}">Hakkımızda</a>
-            <a href="{{ url_for('iletisim') }}" class="active">İletişim</a>
-        </nav>
+    <div class="window">
+        <div class="titlebar">
+            <span>&#9993; İletişim - Bereket Manavı (Est. 1999)</span>
+            <div class="titlebar-buttons" aria-hidden="true">
+                <span class="win-btn">_</span>
+                <span class="win-btn">&#9633;</span>
+                <span class="win-btn">X</span>
+            </div>
+        </div>
 
-        <main class="card">
-            <h1>İletişim Formu</h1>
-            <p class="subtitle">Sorularınız veya geri bildirimleriniz için aşağıdaki formu doldurabilirsiniz.</p>
+        <div class="content">
+            <div class="banner">
+                <h1>~ BEREKET MANAVI - İLETİŞİM ~</h1>
+                <p class="tagline">*** Hasan Usta'ya Elektronik Mesaj Gönderin - 1999 ***</p>
+            </div>
+
+            <div class="marquee-box" aria-hidden="true">
+                <span class="marquee-text">+++ Sipariş, hal sorusu veya HTML tavsiyesi için yazabilirsiniz! +++ Akşam 21:00'den sonra 56K modemle mesajları kontrol ediyorum +++</span>
+            </div>
+
+            <nav class="nav" aria-label="Sayfa gezintisi">
+                [ <a href="{{ url_for('anasayfa') }}">Anasayfa</a> ] |
+                [ <a href="{{ url_for('hakkimizda') }}">Hakkımızda</a> ] |
+                [ <strong>İletişim</strong> ]
+            </nav>
+
+            <div class="shop-info">
+                <b>Adres:</b> Çınar Mahallesi, İstasyon Caddesi No: 19/A<br>
+                <b>Telefon:</b> 0 (212) 555 19 99 <i>(Meşgul çalıyorsa 56K ile internetteyim!)</i><br>
+                <b>Çalışma Saatleri:</b> Her gün 07:30 - 21:00 &bull; <b>Webmaster:</b> Hasan Usta
+            </div>
+
+            <p class="intro">
+                Kasa siparişi, yarın halden istediğiniz özel bir meyve-sebze veya site hakkında
+                öneriniz varsa aşağıdaki formu doldurabilirsiniz.
+                <span class="req"><b>(*)</b></span> işaretli alanların doldurulması zorunludur.
+            </p>
 
             {% if gonderilen_mesaj %}
-            <div class="alert alert-success" role="status">
-                <h2>Mesajınız başarıyla alındı!</h2>
-                <p>Teşekkürler, <strong>{{ gonderilen_mesaj.ad }}</strong>. En kısa sürede size dönüş yapacağız.</p>
+            <div class="box-success" role="status">
+                <h2>&raquo; Mesajınız Hasan Usta'ya ulaştı!</h2>
+                <p>Teşekkürler, <b>{{ gonderilen_mesaj.ad }}</b>. Akşam tezgâhı toplayıp 56K modemi bağlayınca mesajınızı okuyacağım.</p>
                 <ul>
-                    <li><strong>E-posta:</strong> {{ gonderilen_mesaj.eposta }}</li>
+                    <li><b>E-posta:</b> {{ gonderilen_mesaj.eposta }}</li>
                     {% if gonderilen_mesaj.telefon %}
-                    <li><strong>Telefon:</strong> {{ gonderilen_mesaj.telefon }}</li>
+                    <li><b>Telefon:</b> {{ gonderilen_mesaj.telefon }}</li>
                     {% endif %}
-                    <li><strong>Konu:</strong> {{ gonderilen_mesaj.konu }}</li>
-                    <li><strong>Mesaj:</strong> {{ gonderilen_mesaj.mesaj }}</li>
+                    <li><b>Konu:</b> {{ gonderilen_mesaj.konu }}</li>
+                    <li><b>Mesaj:</b> {{ gonderilen_mesaj.mesaj }}</li>
                 </ul>
             </div>
             {% endif %}
 
             {% if hatalar.get('genel') %}
-            <div class="alert alert-error" role="alert">
-                {{ hatalar['genel'] }}
+            <div class="box-error" role="alert">
+                UYARI: {{ hatalar['genel'] }}
             </div>
             {% endif %}
 
+            <h2 class="section-title">&raquo; Hasan Usta'ya Mesaj Formu</h2>
             <form method="POST" action="{{ url_for('iletisim') }}" novalidate>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-                <div class="form-group">
-                    <label for="ad">Adınız Soyadınız <span class="required">*</span></label>
-                    <input
-                        type="text"
-                        id="ad"
-                        name="ad"
-                        value="{{ form_verisi.get('ad', '') }}"
-                        placeholder="Örn: Ahmet Yılmaz"
-                        maxlength="100"
-                        required
-                        class="{{ 'input-error' if hatalar.get('ad') else '' }}"
-                    >
-                    {% if hatalar.get('ad') %}
-                    <div class="error-text">{{ hatalar['ad'] }}</div>
-                    {% endif %}
-                </div>
+                <table class="form-table">
+                    <tr>
+                        <th>
+                            <label for="ad">Adınız Soyadınız <span class="req">*</span> :</label>
+                        </th>
+                        <td>
+                            <input
+                                type="text"
+                                id="ad"
+                                name="ad"
+                                value="{{ form_verisi.get('ad', '') }}"
+                                placeholder="Örn: Komşu Ahmet Yılmaz"
+                                maxlength="100"
+                                required
+                                class="{{ 'input-error' if hatalar.get('ad') else '' }}"
+                            >
+                            {% if hatalar.get('ad') %}
+                            <div class="error-text">! {{ hatalar['ad'] }}</div>
+                            {% endif %}
+                        </td>
+                    </tr>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="eposta">E-posta Adresiniz <span class="required">*</span></label>
-                        <input
-                            type="email"
-                            id="eposta"
-                            name="eposta"
-                            value="{{ form_verisi.get('eposta', '') }}"
-                            placeholder="ornek@mail.com"
-                            maxlength="120"
-                            required
-                            class="{{ 'input-error' if hatalar.get('eposta') else '' }}"
-                        >
-                        {% if hatalar.get('eposta') %}
-                        <div class="error-text">{{ hatalar['eposta'] }}</div>
-                        {% endif %}
-                    </div>
+                    <tr>
+                        <th>
+                            <label for="eposta">E-posta Adresiniz <span class="req">*</span> :</label>
+                        </th>
+                        <td>
+                            <input
+                                type="email"
+                                id="eposta"
+                                name="eposta"
+                                value="{{ form_verisi.get('eposta', '') }}"
+                                placeholder="ornek@superonline.com"
+                                maxlength="120"
+                                required
+                                class="{{ 'input-error' if hatalar.get('eposta') else '' }}"
+                            >
+                            {% if hatalar.get('eposta') %}
+                            <div class="error-text">! {{ hatalar['eposta'] }}</div>
+                            {% endif %}
+                        </td>
+                    </tr>
 
-                    <div class="form-group">
-                        <label for="telefon">Telefon <span class="optional">(İsteğe bağlı)</span></label>
-                        <input
-                            type="tel"
-                            id="telefon"
-                            name="telefon"
-                            value="{{ form_verisi.get('telefon', '') }}"
-                            placeholder="05XX XXX XX XX"
-                            maxlength="20"
-                            class="{{ 'input-error' if hatalar.get('telefon') else '' }}"
-                        >
-                        {% if hatalar.get('telefon') %}
-                        <div class="error-text">{{ hatalar['telefon'] }}</div>
-                        {% endif %}
-                    </div>
-                </div>
+                    <tr>
+                        <th>
+                            <label for="telefon">Telefon Numaranız :</label>
+                            <span class="opt">(İsteğe bağlı)</span>
+                        </th>
+                        <td>
+                            <input
+                                type="tel"
+                                id="telefon"
+                                name="telefon"
+                                value="{{ form_verisi.get('telefon', '') }}"
+                                placeholder="0212 555 XX XX"
+                                maxlength="20"
+                                class="{{ 'input-error' if hatalar.get('telefon') else '' }}"
+                            >
+                            {% if hatalar.get('telefon') %}
+                            <div class="error-text">! {{ hatalar['telefon'] }}</div>
+                            {% endif %}
+                        </td>
+                    </tr>
 
-                <div class="form-group">
-                    <label for="konu">Konu <span class="required">*</span></label>
-                    <select
-                        id="konu"
-                        name="konu"
-                        required
-                        class="{{ 'input-error' if hatalar.get('konu') else '' }}"
-                    >
-                        <option value="">Bir konu seçiniz...</option>
-                        {% for deger, etiket in konu_secenekleri %}
-                        <option value="{{ deger }}" {{ 'selected' if form_verisi.get('konu') == deger else '' }}>
-                            {{ etiket }}
-                        </option>
-                        {% endfor %}
-                    </select>
-                    {% if hatalar.get('konu') %}
-                    <div class="error-text">{{ hatalar['konu'] }}</div>
-                    {% endif %}
-                </div>
+                    <tr>
+                        <th>
+                            <label for="konu">Mesaj Konusu <span class="req">*</span> :</label>
+                        </th>
+                        <td>
+                            <select
+                                id="konu"
+                                name="konu"
+                                required
+                                class="{{ 'input-error' if hatalar.get('konu') else '' }}"
+                            >
+                                <option value="">-- Konu Seçiniz --</option>
+                                {% for deger, etiket in konu_secenekleri %}
+                                <option value="{{ deger }}" {{ 'selected' if form_verisi.get('konu') == deger else '' }}>
+                                    {{ etiket }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            {% if hatalar.get('konu') %}
+                            <div class="error-text">! {{ hatalar['konu'] }}</div>
+                            {% endif %}
+                        </td>
+                    </tr>
 
-                <div class="form-group">
-                    <label for="mesaj">Mesajınız <span class="required">*</span></label>
-                    <textarea
-                        id="mesaj"
-                        name="mesaj"
-                        placeholder="Mesajınızı en az 10 karakter olacak şekilde yazınız..."
-                        minlength="10"
-                        maxlength="1000"
-                        required
-                        class="{{ 'input-error' if hatalar.get('mesaj') else '' }}"
-                    >{{ form_verisi.get('mesaj', '') }}</textarea>
-                    <div class="field-footer">
-                        {% if hatalar.get('mesaj') %}
-                        <div class="error-text" style="margin-top: 0;">{{ hatalar['mesaj'] }}</div>
-                        {% endif %}
-                        <span class="char-count" id="charCount">0 / 1000</span>
-                    </div>
-                </div>
+                    <tr>
+                        <th>
+                            <label for="mesaj">Mesajınız <span class="req">*</span> :</label>
+                            <span class="opt">(En az 10 karakter)</span>
+                        </th>
+                        <td>
+                            <textarea
+                                id="mesaj"
+                                name="mesaj"
+                                placeholder="Örn: Yarın sabah 2 kilo Amasya elması ayırabilir misin Hasan Usta?"
+                                minlength="10"
+                                maxlength="1000"
+                                required
+                                class="{{ 'input-error' if hatalar.get('mesaj') else '' }}"
+                            >{{ form_verisi.get('mesaj', '') }}</textarea>
+                            <div class="counter-row">
+                                {% if hatalar.get('mesaj') %}
+                                <div class="error-text" style="margin-top: 0;">! {{ hatalar['mesaj'] }}</div>
+                                {% endif %}
+                                <span class="lcd-counter" id="charCount">0 / 1000</span>
+                            </div>
+                        </td>
+                    </tr>
 
-                <div class="actions">
-                    <button type="submit" class="btn-primary">Mesajı Gönder</button>
-                    <button type="reset" class="btn-secondary">Temizle</button>
-                </div>
+                    <tr>
+                        <td colspan="2" class="button-row">
+                            <button type="submit">Hasan Usta'ya Gönder</button>
+                            <button type="reset">Formu Temizle</button>
+                        </td>
+                    </tr>
+                </table>
             </form>
-        </main>
+
+            <hr class="retro">
+
+            <footer class="footer">
+                <div class="badges">
+                    <span class="badge badge-green">1999'dan Beri</span>
+                    <span class="badge badge-blue">Notepad ile Yazıldı</span>
+                    <span class="badge badge-gray">56K Modem Dostu</span>
+                    <span class="badge badge-red">Y2K Uyumlu</span>
+                </div>
+                <div>&copy; 1999 Bereket Manavı - Tüm Hakları Kese Kâğıdında Saklıdır.</div>
+            </footer>
+        </div>
+
+        <div class="statusbar" aria-hidden="true">
+            <div class="status-cell status-main">Hazır - http://localhost:5000/iletisim</div>
+            <div class="status-cell">56K Bağlı</div>
+        </div>
     </div>
 
     <script>
